@@ -8,6 +8,6 @@ router.get("/", getRipple)
 router.get("/me", getUserRipples)
 router.post("/like", likeRipple)
 router.post("/comment", commentRipple)
-router.get("/comments", getComments)
+router.get("/getAllComments", getComments)
 
 export default router;

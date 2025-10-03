@@ -12,6 +12,7 @@ export const createRipple = async (req, res) => {
             message: "Ripple Created Successfully"
         })
     } catch(err){
+        console.log(err);
         res.status(500).json({
             success: false,
             message: "An Error occurred"

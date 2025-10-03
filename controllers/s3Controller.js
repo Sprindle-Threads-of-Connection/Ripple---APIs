@@ -10,13 +10,11 @@ const s3 = new AWS.S3({
 });
 
 export const getPresignedUrl = async (req, res) => {
-    const { fileName, fileType } = req.query;
-
     const params = {
         Bucket: process.env.S3_BUCKET_NAME,
-        Key: fileName,
+        Key: req.query.filename || "testFile.txt",
         Expires: 60, // URL expires in 60 seconds
-        ContentType: fileType
+        ContentType: "application/octet-stream"
     };
 
     try{
